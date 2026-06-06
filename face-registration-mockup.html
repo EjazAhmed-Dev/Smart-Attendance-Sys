@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Attendance System - Face Registration Mockup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-2: #0b1220;
+      --panel: rgba(15, 23, 42, 0.58);
+      --panel-2: rgba(15, 23, 42, 0.76);
+      --stroke: rgba(148, 163, 184, 0.16);
+      --stroke-strong: rgba(6, 182, 212, 0.36);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --muted-2: #64748b;
+      --cyan: #06b6d4;
+      --cyan-2: #22d3ee;
+      --emerald: #10b981;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --shadow: 0 28px 90px rgba(2, 6, 23, 0.58);
+      --glass: blur(18px) saturate(120%);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, Poppins, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(6, 182, 212, 0.12), transparent 22%),
+        radial-gradient(circle at 80% 8%, rgba(16, 185, 129, 0.1), transparent 18%),
+        radial-gradient(circle at 80% 85%, rgba(14, 165, 233, 0.14), transparent 20%),
+        linear-gradient(180deg, #0f172a 0%, #0b1220 48%, #08101d 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(circle at center, black 38%, transparent 100%);
+      opacity: 0.4;
+    }
+
+    .shell {
+      position: relative;
+      width: min(1600px, calc(100vw - 32px));
+      margin: 16px auto;
+      min-height: calc(100vh - 32px);
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 18px;
+      border-radius: 32px;
+    }
+
+    .glass {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.48));
+      border: 1px solid var(--stroke);
+      box-shadow: var(--shadow);
+      backdrop-filter: var(--glass);
+      -webkit-backdrop-filter: var(--glass);
+    }
+
+    .sidebar {
+      border-radius: 28px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sidebar::after,
+    .topbar::after,
+    .panel::after,
+    .metric::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(120deg, rgba(255,255,255,0.08), transparent 28%, transparent 72%, rgba(255,255,255,0.04));
+      opacity: 0.3;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 6px 16px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .brand-mark {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(34, 211, 238, 0.35), transparent 38%),
+        linear-gradient(145deg, rgba(6, 182, 212, 0.35), rgba(16, 185, 129, 0.12));
+      box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.25), 0 0 24px rgba(6, 182, 212, 0.18);
+    }
+
+    .brand-mark svg { filter: drop-shadow(0 0 18px rgba(6, 182, 212, 0.35)); }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .brand-title strong {
+      font-family: Poppins, Inter, sans-serif;
+      font-size: 17px;
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+    }
+
+    .brand-title span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 4px 0 0;
+    }
+
+    .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 14px;
+      border-radius: 16px;
+      color: #dbeafe;
+      text-decoration: none;
+      font-size: 14px;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+      border: 1px solid transparent;
+    }
+
+    .nav-item svg { flex: 0 0 auto; opacity: 0.86; }
+    .nav-item:hover {
+      background: rgba(15, 118, 110, 0.12);
+      border-color: rgba(45, 212, 191, 0.14);
+      transform: translateX(4px);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(6, 182, 212, 0.22), rgba(15, 23, 42, 0.12));
+      border-color: rgba(6, 182, 212, 0.35);
+      box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.1), 0 0 24px rgba(6, 182, 212, 0.09);
+    }
+
+    .nav-item.logout { color: #fca5a5; margin-top: 10px; }
+
+    .nav-item .pill {
+      margin-left: auto;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.16);
+      color: #fecaca;
+      border: 1px solid rgba(239, 68, 68, 0.22);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 14px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(6, 182, 212, 0.12), rgba(15, 23, 42, 0.28));
+      border: 1px solid rgba(6, 182, 212, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sidebar-footer::before {
+      content: "";
+      position: absolute;
+      inset: auto -20% -40% auto;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.2), transparent 65%);
+      filter: blur(10px);
+    }
+
+    .system-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .system-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #dbeafe;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .status-graphic {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, rgba(15, 23, 42, 0.42) 42%, transparent 43%),
+        conic-gradient(from 180deg, rgba(6, 182, 212, 0.94), rgba(16, 185, 129, 0.85), rgba(6, 182, 212, 0.94));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 30px rgba(6, 182, 212, 0.18);
+      position: relative;
+    }
+
+    .status-graphic::after {
+      content: "";
+      position: absolute;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 1px solid rgba(125, 211, 252, 0.18);
+      box-shadow: inset 0 0 30px rgba(6, 182, 212, 0.08);
+    }
+
+    .status-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .status-info h4 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0.01em;
+    }
+
+    .status-info p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 12px;
+    }
+
+    .main {
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .topbar {
+      border-radius: 28px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 1.1fr auto;
+      gap: 16px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .menu-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      color: var(--text);
+    }
+
+    .search {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      color: var(--muted);
+    }
+
+    .search input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      color: #e2e8f0;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .chip.green {
+      border-color: rgba(16, 185, 129, 0.26);
+      background: rgba(16, 185, 129, 0.12);
+      color: #bbf7d0;
+    }
+
+    .chip.cyan {
+      border-color: rgba(6, 182, 212, 0.26);
+      background: rgba(6, 182, 212, 0.12);
+      color: #cffafe;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 30%, rgba(255,255,255,0.32), transparent 30%),
+        linear-gradient(145deg, rgba(6, 182, 212, 0.65), rgba(16, 185, 129, 0.52));
+      border: 1px solid rgba(255,255,255,0.16);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 0 24px rgba(6, 182, 212, 0.22);
+    }
+
+    .heading {
+      padding: 6px 4px 0;
+    }
+
+    .heading h1 {
+      margin: 0;
+      font-family: Poppins, Inter, sans-serif;
+      font-size: clamp(30px, 3.2vw, 48px);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .heading p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      max-width: 760px;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .metric {
+      border-radius: 22px;
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.66), rgba(15, 23, 42, 0.44));
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      position: relative;
+      overflow: hidden;
+      min-height: 116px;
+    }
+
+    .metric-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .metric-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: rgba(15, 23, 42, 0.56);
+      border: 1px solid rgba(125, 211, 252, 0.16);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+    }
+
+    .metric:nth-child(1) .metric-icon { color: #60a5fa; box-shadow: 0 0 24px rgba(96, 165, 250, 0.14); }
+    .metric:nth-child(2) .metric-icon { color: #34d399; box-shadow: 0 0 24px rgba(52, 211, 153, 0.14); }
+    .metric:nth-child(3) .metric-icon { color: #fb7185; box-shadow: 0 0 24px rgba(251, 113, 133, 0.14); }
+    .metric:nth-child(4) .metric-icon { color: #22d3ee; box-shadow: 0 0 24px rgba(34, 211, 238, 0.14); }
+
+    .metric-label {
+      color: #cbd5e1;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .metric-value {
+      margin-top: 2px;
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .metric-note {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .trend-up { color: #86efac; }
+    .trend-down { color: #fca5a5; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.42fr) minmax(360px, 0.9fr);
+      gap: 18px;
+      min-width: 0;
+      align-items: start;
+    }
+
+    .panel {
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.68), rgba(15, 23, 42, 0.5));
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: var(--shadow);
+      backdrop-filter: var(--glass);
+      -webkit-backdrop-filter: var(--glass);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 18px 0;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #e2e8f0;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .panel-head .mini-pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(6, 182, 212, 0.22);
+      background: rgba(6, 182, 212, 0.11);
+      color: #cffafe;
+      font-size: 12px;
+    }
+
+    .camera-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding: 18px;
+    }
+
+    .camera-frame {
+      position: relative;
+      height: 520px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      background:
+        radial-gradient(circle at 50% 30%, rgba(34, 211, 238, 0.16), transparent 28%),
+        linear-gradient(180deg, rgba(15, 23, 42, 0.72), rgba(8, 15, 28, 0.9));
+      box-shadow: inset 0 0 50px rgba(6, 182, 212, 0.08), 0 0 40px rgba(6, 182, 212, 0.08);
+    }
+
+    .camera-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(transparent 49%, rgba(6, 182, 212, 0.09) 50%, transparent 51%),
+        linear-gradient(90deg, transparent 49%, rgba(6, 182, 212, 0.07) 50%, transparent 51%);
+      background-size: 100% 24px, 24px 100%;
+      opacity: 0.6;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .camera-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(15, 23, 42, 0.12) 22%, rgba(15, 23, 42, 0.55) 100%);
+      pointer-events: none;
+    }
+
+    .camera-scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .camera-subject {
+      position: relative;
+      width: 82%;
+      max-width: 340px;
+      height: 88%;
+      border-radius: 220px 220px 28px 28px;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(251, 191, 36, 0.18), transparent 18%),
+        radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.12), transparent 16%),
+        linear-gradient(180deg, rgba(31, 41, 55, 0.7), rgba(8, 15, 28, 0.1)),
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.1), transparent 42%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: inset 0 0 80px rgba(6, 182, 212, 0.05);
+      overflow: hidden;
+    }
+
+    .subject-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(255,255,255,0.26), transparent 8%),
+        radial-gradient(circle at 50% 35%, rgba(255,255,255,0.16), transparent 6%),
+        radial-gradient(circle at 42% 42%, rgba(255,255,255,0.18), transparent 4%),
+        radial-gradient(circle at 58% 42%, rgba(255,255,255,0.18), transparent 4%),
+        radial-gradient(circle at 50% 52%, rgba(255,255,255,0.18), transparent 4%);
+      opacity: 0.5;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .face-box {
+      position: absolute;
+      inset: 18% 22% 20% 22%;
+      border: 2px solid rgba(34, 211, 238, 0.84);
+      border-radius: 22px;
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.14), 0 0 28px rgba(34, 211, 238, 0.18);
+    }
+
+    .face-box::before,
+    .face-box::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-color: #67e8f9;
+      border-style: solid;
+    }
+
+    .face-box::before {
+      left: -2px; top: -2px;
+      border-width: 3px 0 0 3px;
+      border-top-left-radius: 18px;
+    }
+
+    .face-box::after {
+      right: -2px; bottom: -2px;
+      border-width: 0 3px 3px 0;
+      border-bottom-right-radius: 18px;
+    }
+
+    .landmarks {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.9) 0 2px, transparent 3px),
+        radial-gradient(circle at 44% 40%, rgba(16, 185, 129, 0.8) 0 1.8px, transparent 3px),
+        radial-gradient(circle at 56% 40%, rgba(16, 185, 129, 0.8) 0 1.8px, transparent 3px),
+        radial-gradient(circle at 50% 46%, rgba(16, 185, 129, 0.85) 0 1.8px, transparent 3px),
+        radial-gradient(circle at 44% 52%, rgba(16, 185, 129, 0.8) 0 1.8px, transparent 3px),
+        radial-gradient(circle at 56% 52%, rgba(16, 185, 129, 0.8) 0 1.8px, transparent 3px),
+        radial-gradient(circle at 50% 58%, rgba(16, 185, 129, 0.85) 0 1.8px, transparent 3px),
+        linear-gradient(90deg, transparent 0 24%, rgba(16, 185, 129, 0.22) 24.5%, transparent 25% 75%, rgba(16, 185, 129, 0.22) 75.5%, transparent 76% 100%),
+        linear-gradient(transparent 0 24%, rgba(16, 185, 129, 0.22) 24.5%, transparent 25% 75%, rgba(16, 185, 129, 0.22) 75.5%, transparent 76% 100%);
+      animation: scan 5s linear infinite;
+      mix-blend-mode: screen;
+      opacity: 0.85;
+    }
+
+    .live-badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(5, 150, 105, 0.18);
+      color: #bbf7d0;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      z-index: 2;
+    }
+
+    .live-badge::before,
+    .dot::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+      animation: pulse 2s infinite;
+    }
+
+    .face-label {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(3, 7, 18, 0.68);
+      border: 1px solid rgba(16, 185, 129, 0.24);
+      color: #dcfce7;
+      z-index: 2;
+      font-size: 13px;
+    }
+
+    .camera-controls {
+      display: grid;
+      gap: 14px;
+      padding: 0 18px 18px;
+    }
+
+    .signal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #dbeafe;
+      font-size: 12px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      background: rgba(15, 23, 42, 0.42);
+    }
+
+    .bars {
+      display: inline-flex;
+      align-items: end;
+      gap: 3px;
+      height: 18px;
+    }
+
+    .bars span {
+      width: 3px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #67e8f9, #10b981);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.25);
+      animation: bars 1.8s ease-in-out infinite;
+    }
+    .bars span:nth-child(1) { height: 6px; animation-delay: 0.1s; }
+    .bars span:nth-child(2) { height: 10px; animation-delay: 0.2s; }
+    .bars span:nth-child(3) { height: 14px; animation-delay: 0.3s; }
+    .bars span:nth-child(4) { height: 18px; animation-delay: 0.4s; }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      color: white;
+      background: rgba(15, 23, 42, 0.54);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn.primary {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.9), rgba(14, 165, 233, 0.72));
+      box-shadow: 0 16px 36px rgba(6, 182, 212, 0.2);
+    }
+    .btn.success {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.88), rgba(5, 150, 105, 0.76));
+      box-shadow: 0 16px 36px rgba(16, 185, 129, 0.16);
+    }
+    .btn.ghost { color: #e2e8f0; }
+
+    .form-panel {
+      display: grid;
+      gap: 16px;
+      padding: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field label {
+      color: #cbd5e1;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(15, 23, 42, 0.68);
+      color: var(--text);
+      padding: 13px 14px;
+      font: inherit;
+      outline: none;
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: rgba(6, 182, 212, 0.5);
+      box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.12);
+    }
+
+    .dropzone {
+      border-radius: 18px;
+      border: 1px dashed rgba(125, 211, 252, 0.24);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.56), rgba(15, 23, 42, 0.34));
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      color: var(--muted);
+    }
+
+    .dropzone .icon-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      color: #67e8f9;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.18);
+      flex: 0 0 auto;
+    }
+
+    .form-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-actions .btn:last-child { grid-column: 1 / -1; }
+
+    .stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .progress-panel,
+    .gallery-panel,
+    .logs-panel,
+    .health-panel,
+    .storage-panel,
+    .counter-panel,
+    .success-panel {
+      padding: 18px;
+    }
+
+    .status-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .status-line {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #dbeafe;
+      font-size: 13px;
+    }
+
+    .status-name {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--muted-2);
+      box-shadow: 0 0 12px rgba(148, 163, 184, 0.14);
+      flex: 0 0 auto;
+    }
+
+    .status-dot.green { background: var(--emerald); box-shadow: 0 0 12px rgba(16, 185, 129, 0.35); }
+    .status-dot.cyan { background: var(--cyan); box-shadow: 0 0 12px rgba(6, 182, 212, 0.35); }
+    .status-dot.red { background: var(--red); box-shadow: 0 0 12px rgba(239, 68, 68, 0.35); }
+    .status-dot.amber { background: var(--amber); box-shadow: 0 0 12px rgba(245, 158, 11, 0.35); }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.12);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, rgba(6, 182, 212, 0.92), rgba(16, 185, 129, 0.92));
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.18);
+      transition: width .4s ease;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .thumb {
+      height: 96px;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      background:
+        radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.14), transparent 18%),
+        linear-gradient(180deg, rgba(15, 23, 42, 0.7), rgba(8, 15, 28, 0.92));
+      display: flex;
+      align-items: end;
+      padding: 10px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 30px rgba(6, 182, 212, 0.06);
+    }
+
+    .thumb::before {
+      content: "";
+      position: absolute;
+      inset: 14% 26% 16% 26%;
+      border-radius: 50% 50% 26% 26%;
+      background: linear-gradient(180deg, rgba(125, 211, 252, 0.18), rgba(16, 185, 129, 0.08));
+      filter: blur(1px);
+    }
+
+    .thumb span {
+      position: relative;
+      z-index: 1;
+      font-size: 11px;
+      color: #e2e8f0;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .logs-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+      max-height: 236px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .log-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      background: rgba(15, 23, 42, 0.44);
+    }
+
+    .log-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .log-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(6, 182, 212, 0.58), rgba(16, 185, 129, 0.36));
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+      flex: 0 0 auto;
+    }
+
+    .log-copy {
+      min-width: 0;
+    }
+
+    .log-copy strong,
+    .health-item strong,
+    .counter-number {
+      display: block;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .log-copy span,
+    .health-item span,
+    .counter-note {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .success-panel {
+      border-color: rgba(16, 185, 129, 0.24);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.12), rgba(15, 23, 42, 0.48));
+    }
+
+    .success-card {
+      display: grid;
+      gap: 14px;
+      padding: 12px 0 0;
+    }
+
+    .verification {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      margin: 0 auto;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.36), rgba(16, 185, 129, 0.08) 60%, transparent 61%);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      box-shadow: 0 0 34px rgba(16, 185, 129, 0.16);
+    }
+
+    .success-card h3 {
+      margin: 0;
+      text-align: center;
+      font-size: 20px;
+    }
+
+    .success-card p {
+      margin: 0;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 13px;
+    }
+
+    .identity-card {
+      border-radius: 22px;
+      padding: 16px;
+      background:
+        linear-gradient(180deg, rgba(6, 182, 212, 0.14), rgba(15, 23, 42, 0.56)),
+        linear-gradient(135deg, rgba(255,255,255,0.08), transparent 30%, transparent 70%, rgba(255,255,255,0.06));
+      border: 1px solid rgba(125, 211, 252, 0.18);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .identity-avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      background: radial-gradient(circle at 50% 30%, rgba(255,255,255,0.18), transparent 16%), linear-gradient(145deg, rgba(6,182,212,0.7), rgba(16,185,129,0.38));
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 0 24px rgba(6,182,212,0.16);
+    }
+
+    .identity-meta strong { display: block; font-size: 16px; }
+    .identity-meta span { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+
+    .count-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .counter-card {
+      border-radius: 18px;
+      padding: 14px;
+      background: rgba(15, 23, 42, 0.44);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .counter-number {
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .footer-note {
+      padding: 0 4px 8px;
+      color: var(--muted-2);
+      font-size: 12px;
+    }
+
+    .floating-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(12px);
+      pointer-events: none;
+      opacity: 0.75;
+      animation: drift 14s ease-in-out infinite;
+    }
+
+    .orb-a { width: 220px; height: 220px; top: -50px; right: -40px; background: rgba(6, 182, 212, 0.12); }
+    .orb-b { width: 180px; height: 180px; bottom: 24%; left: -60px; background: rgba(16, 185, 129, 0.08); animation-delay: -4s; }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .ghost-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      background: rgba(15, 23, 42, 0.46);
+      color: #cbd5e1;
+      font-size: 12px;
+    }
+
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      right: 26px;
+      bottom: 26px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(16, 185, 129, 0.24);
+      box-shadow: 0 16px 42px rgba(2, 6, 23, 0.5);
+      color: #ecfdf5;
+      max-width: 380px;
+      transform: translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .24s ease, transform .24s ease;
+      backdrop-filter: blur(16px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast strong { display: block; margin-bottom: 4px; }
+    .toast span { display: block; color: #bbf7d0; font-size: 13px; line-height: 1.45; }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.42); }
+      70% { box-shadow: 0 0 0 14px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    @keyframes scan {
+      0% { transform: translateY(-4%); }
+      50% { transform: translateY(4%); }
+      100% { transform: translateY(-4%); }
+    }
+
+    @keyframes bars {
+      0%, 100% { transform: scaleY(0.75); opacity: 0.55; }
+      50% { transform: scaleY(1.18); opacity: 1; }
+    }
+
+    @keyframes drift {
+      0%, 100% { transform: translate3d(0,0,0) scale(1); }
+      50% { transform: translate3d(0,14px,0) scale(1.05); }
+    }
+
+    @media (max-width: 1400px) {
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .layout { grid-template-columns: 1fr; }
+      .camera-frame { height: 460px; }
+      .shell { grid-template-columns: 100%; }
+      .sidebar { order: 2; }
+    }
+
+    @media (max-width: 980px) {
+      .shell { width: min(100vw - 18px, 1600px); margin: 9px auto; }
+      .topbar { grid-template-columns: 1fr; }
+      .topbar-right { justify-content: flex-start; }
+      .camera-grid { grid-template-columns: 1fr; }
+      .action-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .action-row .btn:last-child { grid-column: 1 / -1; }
+      .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .shell { width: calc(100vw - 12px); margin: 6px auto; gap: 12px; }
+      .sidebar { padding: 16px 14px; }
+      .metrics { grid-template-columns: 1fr; }
+      .camera-grid, .form-panel, .progress-panel, .gallery-panel, .logs-panel, .health-panel, .storage-panel, .counter-panel, .success-panel { padding: 14px; }
+      .action-row, .form-actions, .count-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .camera-frame { height: 390px; }
+      .panel-head, .topbar, .heading { gap: 12px; }
+      .topbar-left { flex-wrap: wrap; }
+      .search { order: 3; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar glass">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8-8-3.582-8-8Z" stroke="#67E8F9" stroke-width="1.6"/>
+            <path d="M8.5 10.5c.75-1.4 2.17-2.2 3.5-2.2s2.75.8 3.5 2.2" stroke="#10B981" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M8.8 14.1c.92.76 1.98 1.14 3.2 1.14 1.23 0 2.28-.38 3.2-1.14" stroke="#67E8F9" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="9.4" cy="12" r="1" fill="#67E8F9"/>
+            <circle cx="14.6" cy="12" r="1" fill="#67E8F9"/>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <strong>SMART</strong>
+          <span>AI Powered Attendance System</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-item" href="/dashboard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.2V20h11V10.2"/></svg>Dashboard</a>
+        <a class="nav-item" href="/dashboard/attendance"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Live Attendance</a>
+        <a class="nav-item" href="/dashboard/add"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19a7 7 0 0 1 14 0"/><circle cx="12" cy="8" r="4"/></svg>Students</a>
+        <a class="nav-item active" href="/dashboard/add"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4.5 7.5h4v4h-4zM15.5 7.5h4v4h-4zM10 12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2Z"/><path d="M11.5 16.5c1.1 1.1 1.9 1.5 3.5 1.5"/></svg>Face Registration</a>
+        <a class="nav-item" href="/dashboard/attendance"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16"/><path d="M6 15V9M12 19V5M18 19v-8"/></svg>Attendance Reports</a>
+        <a class="nav-item" href="/dashboard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18c1.4-4.5 3.8-7 8-7s6.6 2.5 8 7"/><circle cx="12" cy="8" r="3"/></svg>AI Analytics</a>
+        <a class="nav-item" href="/dashboard/esp32-cam"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14v10H5z"/><path d="M9 7v10"/><path d="M15 7v10"/></svg>Camera Monitoring</a>
+        <a class="nav-item" href="/dashboard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8v4l3 3"/><path d="M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0Z"/></svg>Settings</a>
+        <a class="nav-item logout" href="/login"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 17l5-5-5-5"/><path d="M15 12H4"/><path d="M20 4v16"/></svg>Logout</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-card">
+          <div class="system-head">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v5"/><path d="M7.1 4.2 9.7 8.3"/><path d="M4.2 7.1 8.3 9.7"/><path d="M2 12h5"/><path d="M7.1 19.8 9.7 15.7"/><path d="M12 17v5"/><path d="M16.9 19.8 14.3 15.7"/><path d="M19.8 16.9 15.7 14.3"/><path d="M17 12h5"/><circle cx="12" cy="12" r="4"/></svg>
+            AI System Status
+          </div>
+          <div class="status-row">
+            <div class="status-info">
+              <h4>Running</h4>
+              <p>Recognition engine active, encoding pipeline healthy, and camera stream synchronized.</p>
+            </div>
+            <div class="status-graphic" aria-hidden="true">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#d1fae5" stroke-width="1.7">
+                <path d="M12 3a7 7 0 1 0 7 7" stroke-linecap="round"/>
+                <path d="M12 12V6" stroke-linecap="round"/>
+                <path d="m14.5 9.5-2.5 2.5-1.2-1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar glass">
+        <div class="topbar-left">
+          <button class="menu-btn" aria-label="Open navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+          </button>
+          <div class="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
+            <input type="text" value="Search students, ID, logs..." aria-label="Search" />
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span id="dateText">May 24, 2025</span> <span id="timeText">10:30:45 AM</span></div>
+          <div class="chip green"><span class="dot"></span>AI System: Online</div>
+          <div class="chip cyan"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 18a7 7 0 0 1 14 0"/><path d="M8.5 11.5a5 5 0 0 1 7 0"/><path d="M12 15h0"/></svg>Wi-Fi Connected</div>
+          <div style="position:relative;">
+            <span class="avatar">A</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="heading">
+        <h1>Face Registration</h1>
+        <p>Futuristic AI enrollment workspace for facial recognition attendance. The experience combines live ESP32-CAM capture, secure student identity registration, and real-time quality analysis inside a glassmorphism SaaS interface.</p>
+      </section>
+
+      <section class="metrics" aria-label="System metrics">
+        <article class="metric">
+          <div class="metric-top">
+            <div>
+              <div class="metric-label">Registered Students</div>
+              <div class="metric-value">1,248</div>
+              <div class="metric-note"><span class="trend-up">+12</span> this month</div>
+            </div>
+            <div class="metric-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M17 8h5M19.5 5.5v5"/></svg></div>
+          </div>
+        </article>
+        <article class="metric">
+          <div class="metric-top">
+            <div>
+              <div class="metric-label">Live Enrolled Today</div>
+              <div class="metric-value">286</div>
+              <div class="metric-note"><span class="trend-up">+7.56%</span> from yesterday</div>
+            </div>
+            <div class="metric-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17a4 4 0 1 0 8 0"/><circle cx="8" cy="7" r="4"/><path d="M16 11h5M18.5 8.5v5"/></svg></div>
+          </div>
+        </article>
+        <article class="metric">
+          <div class="metric-top">
+            <div>
+              <div class="metric-label">Recognition Accuracy</div>
+              <div class="metric-value">98.67%</div>
+              <div class="metric-note"><span class="trend-up">+2.34%</span> improved</div>
+            </div>
+            <div class="metric-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.9 4.9l2.8 2.8"/><path d="M16.3 16.3l2.8 2.8"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.9 19.1l2.8-2.8"/><path d="M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="4.5"/></svg></div>
+          </div>
+        </article>
+        <article class="metric">
+          <div class="metric-top">
+            <div>
+              <div class="metric-label">Dataset Storage</div>
+              <div class="metric-value">86 GB</div>
+              <div class="metric-note"><span class="trend-down">-4%</span> optimized media</div>
+            </div>
+            <div class="metric-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6h14v12H5z"/><path d="M9 10h6"/><path d="M9 14h6"/></svg></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="layout">
+        <div class="stack">
+          <section class="panel">
+            <div class="panel-head">
+              <div class="panel-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="m8 12 2.5-2.5L13 12l3-3"/><circle cx="8" cy="8" r="1"/></svg>
+                Live Camera + AI Registration
+              </div>
+              <div class="mini-pill">ESP32-CAM • 1080p Stream</div>
+            </div>
+            <div class="camera-grid">
+              <div>
+                <div class="camera-frame">
+                  <div class="floating-orb orb-a"></div>
+                  <div class="floating-orb orb-b"></div>
+                  <div class="live-badge"><span class="dot"></span>Live</div>
+                  <div class="camera-scene">
+                    <div class="camera-subject">
+                      <div class="subject-overlay"></div>
+                      <div class="face-box"></div>
+                      <div class="landmarks"></div>
+                      <div class="face-label"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m20 6-11 11-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Face Detected Successfully</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="camera-controls">
+                  <div class="signal-row">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <span class="bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                      Camera Signal Strength 92%
+                    </div>
+                    <span class="ghost-chip">Holographic Scan Active</span>
+                  </div>
+                  <div class="action-row">
+                    <button class="btn primary" id="startCameraBtn">Start Camera</button>
+                    <button class="btn success" id="captureFaceBtn">Capture Face</button>
+                    <button class="btn ghost" id="retakeBtn">Retake Image</button>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="form-panel glass" style="box-shadow:none;background:linear-gradient(180deg, rgba(15,23,42,0.52), rgba(15,23,42,0.38));">
+                <div class="panel-title" style="margin-bottom:4px;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4"/><path d="M5 8h14"/><path d="M6 4h12v16H6z"/><path d="M10 12h4"/></svg>
+                  Student Registration Form
+                </div>
+                <div class="form-grid">
+                  <div class="field"><label>Student Full Name</label><input type="text" value="Rahul Sharma" /></div>
+                  <div class="field"><label>Roll Number</label><input type="text" value="STU202500123" /></div>
+                  <div class="field"><label>Department</label>
+                    <select>
+                      <option>Computer Science Engineering</option>
+                      <option>Information Technology</option>
+                      <option>Electronics & Communication</option>
+                    </select>
+                  </div>
+                  <div class="field"><label>Semester</label>
+                    <select>
+                      <option>2nd Year / 4th Semester</option>
+                      <option>1st Year / 2nd Semester</option>
+                      <option>3rd Year / 6th Semester</option>
+                    </select>
+                  </div>
+                  <div class="field"><label>Email Address</label><input type="email" value="rahul.sharma@example.com" /></div>
+                  <div class="field"><label>Phone Number</label><input type="tel" value="+91 98765 43210" /></div>
+                  <div class="dropzone">
+                    <div class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 20h16"/></svg></div>
+                    <div>
+                      <strong style="display:block;color:#e2e8f0;">Student ID Upload</strong>
+                      <span>Drag, drop, or browse identity card image.</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-actions" style="margin-top:2px;">
+                  <button class="btn primary" id="saveBtn">Save Registration</button>
+                  <button class="btn ghost" id="resetBtn">Reset Form</button>
+                  <button class="btn success" id="trainBtn">Train AI Model</button>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div class="panel-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16v10H4z"/><path d="M7 17v3"/><path d="M17 17v3"/><path d="M10 10h4"/></svg>
+                AI Processing & Face Capture Gallery
+              </div>
+              <div class="mini-pill">Confidence 98.2%</div>
+            </div>
+            <div class="camera-grid" style="grid-template-columns: 1.05fr 0.95fr;">
+              <div class="progress-panel glass" style="box-shadow:none;background:linear-gradient(180deg, rgba(15,23,42,0.52), rgba(15,23,42,0.38));">
+                <div class="status-stack">
+                  <div class="panel-title" style="margin-bottom:6px;">AI Features Analysis</div>
+                  <div class="status-item"><div class="status-name"><span class="status-dot green"></span>Face Encoding Progress</div><strong>84%</strong></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:84%;"></div></div>
+                  <div class="status-item"><div class="status-name"><span class="status-dot cyan"></span>Face Quality Analysis</div><strong>Excellent</strong></div>
+                  <div class="status-item"><div class="status-name"><span class="status-dot green"></span>Lighting Quality</div><strong>Good</strong></div>
+                  <div class="status-item"><div class="status-name"><span class="status-dot amber"></span>Blur Detection Warning</div><strong>Low Risk</strong></div>
+                  <div class="status-item"><div class="status-name"><span class="status-dot red"></span>Duplicate Face Detection</div><strong>None Found</strong></div>
+                  <div class="chips-row" style="margin-top:10px;">
+                    <span class="ghost-chip">Holographic Scan</span>
+                    <span class="ghost-chip">Mesh Alignment</span>
+                    <span class="ghost-chip">Identity Lock</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="gallery-panel glass" style="box-shadow:none;background:linear-gradient(180deg, rgba(15,23,42,0.52), rgba(15,23,42,0.38));">
+                <div class="panel-title">Captured Face Gallery</div>
+                <div class="gallery-grid">
+                  <div class="thumb"><span>Front</span></div>
+                  <div class="thumb"><span>Left</span></div>
+                  <div class="thumb"><span>Right</span></div>
+                  <div class="thumb"><span>Smile</span></div>
+                  <div class="thumb"><span>Neutral</span></div>
+                </div>
+                <div class="status-line">
+                  <div class="status-item"><div class="status-name"><span class="status-dot cyan"></span>5 / 5 face angles collected</div><strong>100%</strong></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
+                  <div style="color:var(--muted); font-size:12px; line-height:1.5;">Capture at least five clear angles for accurate recognition training and faster attendance lookup.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="stack">
+          <section class="panel progress-panel">
+            <div class="panel-head">
+              <div class="panel-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18V6"/><path d="M20 18V6"/><path d="M4 12h16"/><path d="M10 8h4"/></svg>
+                Real-Time AI Logs
+              </div>
+              <div class="mini-pill">View All</div>
+            </div>
+            <div class="logs-list">
+              <div class="log-item">
+                <div class="log-meta"><div class="log-avatar"></div><div class="log-copy"><strong>Face captured successfully</strong><span>10:30:41 AM · Rahul Sharma</span></div></div>
+                <span class="chip green" style="padding:8px 10px;">Verified</span>
+              </div>
+              <div class="log-item">
+                <div class="log-meta"><div class="log-avatar"></div><div class="log-copy"><strong>Landmarks aligned</strong><span>10:30:39 AM · Auto fit guide enabled</span></div></div>
+                <span class="chip cyan" style="padding:8px 10px;">AI OK</span>
+              </div>
+              <div class="log-item">
+                <div class="log-meta"><div class="log-avatar"></div><div class="log-copy"><strong>Confidence threshold passed</strong><span>10:30:37 AM · 98.2% match score</span></div></div>
+                <span class="chip green" style="padding:8px 10px;">Ready</span>
+              </div>
+              <div class="log-item">
+                <div class="log-meta"><div class="log-avatar"></div><div class="log-copy"><strong>Duplicate check completed</strong><span>10:30:35 AM · No collisions found</span></div></div>
+                <span class="chip cyan" style="padding:8px 10px;">Clear</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel health-panel">
+            <div class="panel-title">System Health Monitor</div>
+            <div class="status-line">
+              <div class="status-item"><div class="status-name"><span class="status-dot green"></span>CPU load</div><strong>24%</strong></div>
+              <div class="bar-track"><div class="bar-fill" style="width:24%;"></div></div>
+              <div class="status-item"><div class="status-name"><span class="status-dot cyan"></span>GPU inference</div><strong>86%</strong></div>
+              <div class="bar-track"><div class="bar-fill" style="width:86%;"></div></div>
+              <div class="status-item"><div class="status-name"><span class="status-dot green"></span>Camera latency</div><strong>18 ms</strong></div>
+              <div class="bar-track"><div class="bar-fill" style="width:32%;"></div></div>
+            </div>
+          </section>
+
+          <section class="panel storage-panel">
+            <div class="panel-title">Storage & Coverage</div>
+            <div class="count-grid">
+              <div class="counter-card"><span class="counter-number">86 GB</span><span class="counter-note">Face dataset stored</span></div>
+              <div class="counter-card"><span class="counter-number">1,248</span><span class="counter-note">Registered students</span></div>
+              <div class="counter-card"><span class="counter-number">98.67%</span><span class="counter-note">Recognition accuracy</span></div>
+              <div class="counter-card"><span class="counter-number">12 ms</span><span class="counter-note">Average inference</span></div>
+            </div>
+          </section>
+
+          <section class="panel counter-panel">
+            <div class="panel-title">Registration Success State</div>
+            <div class="success-card" id="successCard">
+              <div class="verification" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#dcfce7" stroke-width="2.1">
+                  <path d="m20 6-11 11-5-5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3>Student Registered Successfully</h3>
+              <p>AI face encoding completed, identity vector saved, and enrollment status synced to the attendance model.</p>
+              <div class="identity-card">
+                <div class="identity-avatar"></div>
+                <div class="identity-meta">
+                  <strong>Ejaz Ahmed</strong>
+                  <span>STU202500123 · Softawre Engineering</span>
+                  <span>Digital identity card preview ready for attendance authorization.</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </section>
+
+      <div class="footer-note">Designed as a high-fidelity UI mockup for a Smart Attendance System face registration workflow.</div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">
+    <strong>Face registration saved</strong>
+    <span>Student profile synced, AI encoding completed, and capture gallery stored successfully.</span>
+  </div>
+
+  <script>
+    const dateText = document.getElementById('dateText');
+    const timeText = document.getElementById('timeText');
+    const toast = document.getElementById('toast');
+    const successCard = document.getElementById('successCard');
+    const captureFaceBtn = document.getElementById('captureFaceBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const trainBtn = document.getElementById('trainBtn');
+    const startCameraBtn = document.getElementById('startCameraBtn');
+    const retakeBtn = document.getElementById('retakeBtn');
+
+    function updateClock() {
+      const now = new Date();
+      dateText.textContent = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+      timeText.textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+
+    function showToast(message) {
+      toast.querySelector('strong').textContent = message;
+      toast.classList.add('show');
+      window.clearTimeout(showToast._timer);
+      showToast._timer = window.setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function pulseSuccess() {
+      successCard.animate([
+        { transform: 'translateY(0) scale(1)', boxShadow: '0 0 0 rgba(16,185,129,0)' },
+        { transform: 'translateY(-2px) scale(1.01)', boxShadow: '0 0 28px rgba(16,185,129,0.12)' },
+        { transform: 'translateY(0) scale(1)', boxShadow: '0 0 0 rgba(16,185,129,0)' }
+      ], { duration: 700, easing: 'ease-out' });
+    }
+
+    document.getElementById('dateText').textContent = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    captureFaceBtn.addEventListener('click', () => showToast('Face captured and stored in the sample gallery'));
+    saveBtn.addEventListener('click', () => {
+      showToast('Student registration completed successfully');
+      pulseSuccess();
+    });
+    resetBtn.addEventListener('click', () => showToast('Form reset and capture state cleared'));
+    trainBtn.addEventListener('click', () => showToast('AI model training started with fresh facial embeddings'));
+    startCameraBtn.addEventListener('click', () => showToast('Camera stream started and calibrated'));
+    retakeBtn.addEventListener('click', () => showToast('Retake mode enabled for a new face capture'));
+  </script>
+</body>
+</html>

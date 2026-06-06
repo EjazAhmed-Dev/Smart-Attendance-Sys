@@ -1,0 +1,51 @@
+[
+  {
+    "student_id": "S-1001",
+    "full_name": "Test Student",
+    "department": "Computer Science",
+    "semester": "1",
+    "email": "test@student.com",
+    "phone": "1234567890",
+    "reference_image_paths": [
+      "../gpt-image-2_Design_a_modern_AI-powered_Face_Registration_page_UI_UX_mockup_for_a_Smart_Atten-0.jpg"
+    ]
+  },
+  {
+    "student_id": "S-1002",
+    "full_name": "Demo User",
+    "department": "Engineering",
+    "semester": "2",
+    "email": "demo@example.com",
+    "phone": "0987654321",
+    "reference_image_paths": [
+      "../gpt-image-2_Design_a_modern_AI-based_Smart_Attendance_System_Admin_Dashboard_UI_UX_mockup_fo-0.jpg"
+    ]
+  },
+  {
+    "student_id": "S-1003",
+    "full_name": "Sample Person",
+    "department": "Mathematics",
+    "semester": "3",
+    "email": "sample@example.com",
+    "phone": "5551234567",
+    "reference_image_paths": []
+  },
+  {
+    "student_id": "S-1004",
+    "full_name": "Example Student",
+    "department": "Physics",
+    "semester": "4",
+    "email": "example@example.com",
+    "phone": "5559876543",
+    "reference_image_paths": []
+  },
+  {
+    "student_id": "S-1005",
+    "full_name": "Placeholder Student",
+    "department": "Chemistry",
+    "semester": "5",
+    "email": "place@example.com",
+    "phone": "5550001111",
+    "reference_image_paths": []
+  }
+]
