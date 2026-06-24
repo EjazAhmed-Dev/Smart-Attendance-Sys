@@ -11,11 +11,19 @@ export function getAiServiceBaseUrls() {
 
 export async function fetchAiService(path: string, init?: RequestInit) {
   let lastError: unknown = null;
+  const baseUrls = getAiServiceBaseUrls();
 
-  for (const baseUrl of getAiServiceBaseUrls()) {
+  if (baseUrls.length === 0) {
+    throw new Error('No AI service URL configured');
+  }
+
+  for (const baseUrl of baseUrls) {
+    const url = new URL(path, baseUrl).toString();
+
     try {
-      return await fetch(`${baseUrl}${path}`, init);
+      return await fetch(url, init);
     } catch (error) {
+      console.error('AI service fetch failed:', url, error);
       lastError = error;
     }
   }
